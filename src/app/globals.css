@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-jakarta);
+  overflow-x: hidden;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #fff; }
+::-webkit-scrollbar-thumb { background: #F97316; border-radius: 99px; }
+
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: #F97316;
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+.nav-link:hover::after { width: 100%; }
+
+.wa-btn {
+  background: #25D366;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wa-btn:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,211,102,0.32);
+}
+.wa-btn:active { transform: translateY(0); }
+
+.service-card { transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(249,115,22,0.12); }
+.service-card.hoverable:hover { background: #F97316 !important; }
+.service-card.hoverable:hover .sc-title { color: #fff !important; }
+.service-card.hoverable:hover .sc-desc  { color: rgba(255,255,255,0.85) !important; }
+.service-card.hoverable:hover .sc-icon  { background: rgba(255,255,255,0.2) !important; }
+.service-card.hoverable:hover .sc-icon-svg { color: #fff !important; }
+.service-card.hoverable:hover .sc-badge { background: rgba(255,255,255,0.25) !important; color: #fff !important; }
+
+.why-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.why-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(249,115,22,0.15); }
+
+.outlet-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.outlet-card:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(249,115,22,0.14); }
+
+.price-row td { transition: background-color 0.12s ease; }
+.price-row:hover td { background-color: #FFEDD5 !important; }
+.price-row:nth-child(even) td { background-color: #FFF7ED; }
+
+.ticker-track { display: flex; width: max-content; animation: ticker 24s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%  { transform: translateY(-10px) rotate(1deg); }
+  66%  { transform: translateY(-6px) rotate(-1deg); }
+}
+.float-el { animation: float 5s ease-in-out infinite; }
+
+.reveal         { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #F97316;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tab-content { animation: tabIn 0.25s ease forwards; }
+@keyframes tabIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.wa-fab {
+  position: fixed;
+  bottom: 24px; right: 20px;
+  z-index: 40;
+  background: #25D366;
+  color: white;
+  border-radius: 9999px;
+  padding: 14px;
+  box-shadow: 0 8px 28px rgba(37,211,102,0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wa-fab:hover { transform: scale(1.1); box-shadow: 0 12px 36px rgba(37,211,102,0.5); }
+.wa-fab:active { transform: scale(0.97); }
